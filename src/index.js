@@ -1,8 +1,13 @@
 import http from 'node:http';
 
+import handleCORS from '#middlewares/handle-cors.js';
 import setDefaultHeaders from '#middlewares/set-default-headers.js';
 import parseUrl from '#middlewares/parse-url.js';
 import matchRoute from '#middlewares/match-route.js';
+import validateKey from '#middlewares/validate-key.js';
+import validateJWTCookie from '#middlewares/validate-jwt-cookie.js';
+import authorizeUser from '#middlewares/authorize-user.js';
+import validateParams from '#middlewares/validate-params.js';
 import { middlewarePipeline } from '#tools';
 
 const PORT = 3010;
@@ -21,9 +26,14 @@ server.on('request', async (req, res) => {
 
         if (! await middlewarePipeline(req, res, 
             [
+                handleCORS,
                 setDefaultHeaders,
                 parseUrl,
-                matchRoute
+                matchRoute,
+                validateParams,
+                validateJWTCookie,
+                validateKey,
+                authorizeUser
             ]
         )) return;        
           
