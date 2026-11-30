@@ -17,7 +17,9 @@
     "#services/*": "./src/services/*",
     "#tools": "./src/tools/index.js"
   },
-  "dependencies": {    
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "jsonwebtoken": "^9.0.3",
     "mariadb": "^3.5.3"
   }
 }
