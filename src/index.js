@@ -10,6 +10,8 @@ import authorizeUser from '#middlewares/authorize-user.js';
 import validateParams from '#middlewares/validate-params.js';
 import { middlewarePipeline } from '#tools';
 
+import Redis from '#tools/redis.js';
+
 const PORT = 3010;
 
 const server = http.createServer();
@@ -35,7 +37,9 @@ server.on('request', async (req, res) => {
                 validateKey,
                 authorizeUser
             ]
-        )) return;        
+        )) return;    
+        
+         await Redis.connect();
           
         if (!await res.locals.route.handler(req, res)) return;                      
 
