@@ -2,7 +2,8 @@ import crypto from 'crypto';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
-import { VALIDATOR_TYPES, JWT_CONFIG } from '#configurations';
+import {JWT_CONFIG} from '#configurations/env.js';
+import {VALIDATOR_TYPES} from '#configurations/constants.js';
 import UserModel from '#mvc-models/user-model.js';
 import parseBody from '#tools/parse-body.js';
 import Validator from '#tools/validator.js';

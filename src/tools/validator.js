@@ -1,4 +1,4 @@
-import { VALIDATOR_TYPES } from "#configurations";
+import { VALIDATOR_TYPES } from "#configurations/constants.js";
 
 const Validator = {
 

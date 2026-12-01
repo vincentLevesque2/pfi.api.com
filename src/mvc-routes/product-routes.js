@@ -1,3 +1,4 @@
+import ProductController from "#mvc-controllers/product-controller.js";
 import { ROLES } from '#configurations/constants.js';
 
 export const productRoutes = [
@@ -13,7 +14,14 @@ export const productRoutes = [
         pattern: '/products/:id',
         method: 'GET',
         handler: ProductController.show,
-        allow: [ROLES.ADMIN, ROLES.CLIENT]
+        allow: [ROLES.ADMIN, ROLES.CLIENT],
+        validateParams: {
+            id: {                
+                required: true,
+                type: VALIDATOR_TYPES.INTEGER,
+                min: 1
+            } 
+        }
     },
 
     { 
