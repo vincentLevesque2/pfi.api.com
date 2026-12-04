@@ -1,5 +1,5 @@
 import AuthenticationManager from '#tools/authentication-manager.js';
-import { JWT_COOKIE_PARAMS } from '#configurations';
+import { JWT_COOKIE_PARAMS } from '#configurations/constants.js';
 
 
 const validateJWTCookie =  async (req, res) => {
