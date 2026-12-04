@@ -1,5 +1,6 @@
 import ProductController from "#mvc-controllers/product-controller.js";
 import { ROLES } from '#configurations/constants.js';
+import { VALIDATOR_TYPES } from "#configurations/constants.js";
 
 export const productRoutes = [
  
