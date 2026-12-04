@@ -18,7 +18,7 @@ const ProductModel = {
                 orderBy = ' ORDER BY ' + sort.join(', ');
             }
                 
-                const query = `SELECT id, nom, description, image, prix, points,  FROM product` + orderBy;
+                const query = `SELECT id, nom, description, image, prix, points FROM product` + orderBy;
 
                 const rows = await pool.query(query);
                 
@@ -40,7 +40,7 @@ const ProductModel = {
             };
 
             // const [row] = va extraire la première ligne avec les données
-            const [row] = await pool.query("SELECT id, nom, description, image, prix, points, FROM product WHERE id = :id", params);
+            const [row] = await pool.query("SELECT id, nom, description, image, prix, points FROM product WHERE id = :id", params);
             return row; // MariaDB retourne un tableau de résultats
 
         } catch(err) {
@@ -146,3 +146,5 @@ const ProductModel = {
     
     
 }
+
+export default ProductModel;

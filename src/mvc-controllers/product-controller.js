@@ -1,5 +1,5 @@
 import { ResponseManager } from '#tools/response-magager.js';
-import * as ProductModel from "#mvc-models/product-model.js";
+import ProductModel from "#mvc-models/product-model.js";
 import ProductView from '#mvc-views/product-view.js';
 import { ErrorTypes } from '#tools/error-types.js';
 
