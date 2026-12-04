@@ -1,7 +1,7 @@
-import ResponseManager from '#tools/response-magager.js';
-import ProductModel from "#mvc-models/product-model.js";
+import { ResponseManager } from '#tools/response-magager.js';
+import * as ProductModel from "#mvc-models/product-model.js";
 import ProductView from '#mvc-views/product-view.js';
-import ErrorTypes from '#tools/error-types.js';
+import { ErrorTypes } from '#tools/error-types.js';
 
 import Validator from '#tools/validator.js';
 import PROBLEMS from '#configurations/problems.js';
