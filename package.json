@@ -15,7 +15,8 @@
     "#mvc-routes/*": "./src/mvc-routes/*",
     "#mvc-views/*": "./src/mvc-views/*",
     "#services/*": "./src/services/*",
-    "#tools": "./src/tools/index.js"
+    "#tools": "./src/tools/index.js",
+    "#tools/*": "./src/tools/*"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
