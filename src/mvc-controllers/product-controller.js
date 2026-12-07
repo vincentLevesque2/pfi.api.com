@@ -7,12 +7,12 @@ import Validator from '#tools/validator.js';
 import PROBLEMS from '#configurations/problems.js';
 
 import Joi from 'joi';
-// import parseBody from '#utils/parse-body.js';
+import parseBody from '#tools/parse-body.js';
 
 // Pour téléversements de fichiers
 import parseMultipart from '#tools/parse-multipart.js';
 import FileManager from '#tools/file-manager.js';
-import {UPLOAD_LIMIT, UPLOAD_ALLOWED_TYPES} from '#configurations/constants.js';
+import {UPLOAD_LIMIT, UPLOAD_ALLOWED_TYPES, VALIDATOR_TYPES} from '#configurations/constants.js';
 import {FOLDERS} from '#configurations/folders.js'
 
 import Redis from '#tools/redis.js';
@@ -155,7 +155,7 @@ const ProductController = {
         try {
 
             const product = res.locals.body;
-            product.picture = res.locals.files.picture?.filename ?? null;
+            product.image = res.locals.files.picture?.filename ?? null;
             
             const err = Validator.validate(product, {
 
@@ -395,7 +395,7 @@ const ProductController = {
             data.imageGUID = res.locals.files.picture.tempFilename;
             //id, name, picture, price, points, description, imageGUID
 
-            const success = await ProductModel.updateById(data.id, data.nom, data.image, data.prix, data.points,data.description , data.pictureGUID);
+            const success = await ProductModel.updateById(data.id, data.nom, data.image, data.prix, data.points,data.description , data.imageGUID);
             
             if (success) {
                 res.statusCode = 204;
