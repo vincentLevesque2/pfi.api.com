@@ -9,7 +9,7 @@ const ProductView = {
             description: product.description,
             image: product.image,
             prix: product.prix,
-            point: product.point
+            points: product.points
         };
 
     }, 
