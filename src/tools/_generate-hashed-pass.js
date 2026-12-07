@@ -16,3 +16,5 @@ console.log(hashedPassword);
 
 // 12345
 // $2b$10$QDyvSb6Ns2.Fk7xw8a6TaO8PM7wujMW3k6hoHYP/tIjOeSDAj2iSO
+
+// $2b$10$howWC0ARFHyHr5YMQNVFk.UWu1D3V8QqxMDPRpKkE3QE4qtfJaq32
