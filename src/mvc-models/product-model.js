@@ -18,7 +18,7 @@ const ProductModel = {
                 orderBy = ' ORDER BY ' + sort.join(', ');
             }
                 
-                const query = `SELECT id, nom, description, image, prix, points FROM product` + orderBy;
+                const query = `SELECT id, nom, description, image, prix, points, categorie FROM product` + orderBy;
 
                 const rows = await pool.query(query);
                 
@@ -40,7 +40,7 @@ const ProductModel = {
             };
 
             // const [row] = va extraire la première ligne avec les données
-            const [row] = await pool.query("SELECT id, nom, description, image, prix, points FROM product WHERE id = :id", params);
+            const [row] = await pool.query("SELECT id, nom, description, image, prix, points, categorie FROM product WHERE id = :id", params);
             return row; // MariaDB retourne un tableau de résultats
 
         } catch(err) {
@@ -50,7 +50,7 @@ const ProductModel = {
         }  
     },
 
-    insertOne: async (name, picture, price, points, description, imageGUID) => {
+    insertOne: async (name, picture, price, points, description, imageGUID,categorie) => {
 
         try {
 
@@ -60,10 +60,11 @@ const ProductModel = {
                 price, 
                 points, 
                 description, 
-                imageGUID
+                imageGUID,
+                categorie
             };
 
-            const result = await pool.query("insert into product (nom, image, description, prix, points, imageGUID) values (:name,:picture,:description,:price,:points,:imageGUID)", params);
+            const result = await pool.query("insert into product (nom, image, description, prix, points, imageGUID, categorie) values (:name,:picture,:description,:price,:points,:imageGUID,:categorie)", params);
             return Number(result.insertId);        
 
         } catch(err) {
@@ -93,7 +94,7 @@ const ProductModel = {
         }  
     },
 
-    updateById: async (id, name, picture, price, points, description, imageGUID) => {
+    updateById: async (id, name, picture, price, points, description, imageGUID, categorie) => {
 
         try {
 
@@ -104,10 +105,11 @@ const ProductModel = {
                 price, 
                 points, 
                 description, 
-                imageGUID
+                imageGUID,
+                categorie
             };
 
-            const result = await pool.query("update product set nom = :name, image = :picture, prix = :price, points = :points, description = :description, imageGUID = :imageGUID where id = :id", params);
+            const result = await pool.query("update product set nom = :name, image = :picture, prix = :price, points = :points, description = :description, imageGUID = :imageGUID, categorie = :categorie where id = :id", params);
             return result.affectedRows > 0;             
 
         } catch(err) {
