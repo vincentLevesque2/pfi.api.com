@@ -25,7 +25,7 @@ const ProductController = {
 
         try {
 
-            const allowedColumns = ['nom', 'prix', 'points'];
+            const allowedColumns = ['nom', 'prix', 'points', 'categorie'];
             const allowedOrders = ['asc', 'desc'];            
             let sortData = {};
 
@@ -161,10 +161,11 @@ const ProductController = {
 
                 nom: { required: true, type: VALIDATOR_TYPES.STRING },
                 image: { required: true, type: VALIDATOR_TYPES.STRING },
-                prix: { required: true, type: VALIDATOR_TYPES.INTEGER, min: 1 },
+                prix: { required: true, type: VALIDATOR_TYPES.FLOAT, min: 1 },
                 points: { required: true, type: VALIDATOR_TYPES.INTEGER, min: 1 },
-                description: { required: true, type: VALIDATOR_TYPES.STRING }
-
+                description: { required: true, type: VALIDATOR_TYPES.STRING },
+                categorie: { required: true, type: VALIDATOR_TYPES.STRING }
+        
 
 
             });
@@ -211,7 +212,7 @@ const ProductController = {
             data.imageGUID = res.locals.files.picture.tempFilename;
             //name, picture, price, points, description
 
-            data.id = await ProductModel.insertOne(data.nom, data.image, data.prix, data.points, data.description, data.imageGUID);
+            data.id = await ProductModel.insertOne(data.nom, data.image, data.prix, data.points, data.description, data.imageGUID,data.categorie);
 
             res.setHeader('Location', res.locals.url.path + '/' + data.id);
             
@@ -333,10 +334,10 @@ const ProductController = {
 
                 nom: { required: true, type: VALIDATOR_TYPES.STRING },
                 image: { required: true, type: VALIDATOR_TYPES.STRING },
-                prix: { required: true, type: VALIDATOR_TYPES.INTEGER, min: 1 },
+                prix: { required: true, type: VALIDATOR_TYPES.FLOAT, min: 1 },
                 points: { required: true, type: VALIDATOR_TYPES.INTEGER, min: 1 },
                 description: { required: true, type: VALIDATOR_TYPES.STRING},
-
+                categorie: { required: true, type: VALIDATOR_TYPES.STRING }
 
             });
 
@@ -393,9 +394,9 @@ const ProductController = {
             const data = res.locals.body;
             data.id = res.locals.url.params.id; 
             data.imageGUID = res.locals.files.picture.tempFilename;
-            //id, name, picture, price, points, description, imageGUID
+            //id, name, picture, price, points, description, imageGUID, categorie
 
-            const success = await ProductModel.updateById(data.id, data.nom, data.image, data.prix, data.points,data.description , data.imageGUID);
+            const success = await ProductModel.updateById(data.id, data.nom, data.image, data.prix, data.points,data.description , data.imageGUID,data.categorie);
             
             if (success) {
                 res.statusCode = 204;
@@ -448,7 +449,7 @@ const ProductController = {
             const data = res.locals.body;
 
             // on défini la liste des données acceptées
-            const allowedFields = ['nom','image','prix','points', 'description'];
+            const allowedFields = ['nom','image','prix','points', 'description', 'categorie'];
 
 
             // on créé un nouvel objet avec juste les données acceptées
