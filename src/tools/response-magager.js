@@ -5,9 +5,12 @@ export const ResponseManager = {
         const body = JSON.stringify(data);
 
         const headers = { 
-            'Content-Length': Buffer.byteLength(body),
             ...extraHeaders
         };
+
+        if(status !== 204 && req.method !== 'HEAD'){
+            headers['Content-Length'] = Buffer.byteLength(body);
+        }
 
         if (status === 204) res.removeHeader('Content-Type');
 

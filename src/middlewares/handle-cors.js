@@ -2,8 +2,8 @@ const handleCORS = (req, res) => {
 
     //white list clients domains
     const allowedOrigins = [
-        'http://admin.rental-fleet.com:8080',
-        'https://admin.rental-fleet.com'
+        'http://js.pfi.com:8080',
+        'https://js.pfi.com'
     ];
 
     const origin = req.headers['origin'];

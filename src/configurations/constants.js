@@ -17,6 +17,10 @@ export const MIME_TYPES = Object.freeze({
     WEBP: 'image/webp',
 });
 
+export const LOGO_ALLOWED_TYPES = [MIME_TYPES.AVIF, MIME_TYPES.WEBP];
+
+
+
 export const UPLOAD_LIMIT = Object.freeze({
     fieldNameSize:  100,      // Max field name size in bytes (default: 100)
     fieldSize:      1048576,  // Max field value size in bytes (default: 1MB)
