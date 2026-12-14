@@ -3,9 +3,19 @@ import { handleDBError } from '#tools';
 
 const ProductModel = {
 
-    selectAll: async (sortData) => {
+    // filterData = { categorie: 'xxx' } ou {}
+    selectAll: async (sortData, filterData = {}) => {
 
             try {
+
+                const params = {};
+                let where = '';
+
+                // filtre par categorie (valeur en parametre, pas dans la requete)
+                if (Object.hasOwn(filterData, 'categorie')) {
+                    where = ' WHERE categorie = :categorie';//ultise pour filtrer dans les strings
+                    params.categorie = filterData.categorie;
+                }
 
                 let orderBy = '';
                 const sort = [];
@@ -18,9 +28,9 @@ const ProductModel = {
                 orderBy = ' ORDER BY ' + sort.join(', ');
             }
                 
-                const query = `SELECT id, nom, description, image, prix, points, categorie FROM product` + orderBy;
+                const query = `SELECT id, nom, description, image, prix, points, categorie FROM product` + where + orderBy;
 
-                const rows = await pool.query(query);
+                const rows = await pool.query(query, params);
                 
                 return rows; // MariaDB retourne un tableau de résultats
 

@@ -28,8 +28,14 @@ const ProductController = {
             const allowedColumns = ['nom', 'prix', 'points', 'categorie'];
             const allowedOrders = ['asc', 'desc'];            
             let sortData = {};
+            const filterData = {};
 
             const query = res.locals.url.query ?? {};
+
+            // filtre par categorie
+            if (Object.hasOwn(query, 'categorie') && query.categorie !== '') {
+                filterData.categorie = query.categorie;
+            }
             
             if (Object.hasOwn(query, 'sort') && allowedColumns.includes(query.sort)) {
 
@@ -38,7 +44,9 @@ const ProductController = {
 
             }
 
-            const keyWithSort = REDIS_KEYS.PRODUCTS.nom + '_' + Object.entries(sortData).map(([key, val]) => `${key}-${val}`).join("_");
+            // la cle redis inclut le filtre, sinon on recevrait la liste d'une autre categorie
+            const keyWithSort = REDIS_KEYS.PRODUCTS.name + '_' + Object.entries(sortData).map(([key, val]) => `${key}-${val}`).join("_")
+                + '_cat-' + (filterData.categorie ?? 'all');
 
             let products = undefined;
 
@@ -51,7 +59,7 @@ const ProductController = {
 
             } else {
 
-                products = await ProductModel.selectAll(sortData);
+                products = await ProductModel.selectAll(sortData, filterData);
                 await Redis.setEx(keyWithSort, JSON.stringify(products), REDIS_KEYS.PRODUCTS.expire);
 
             }
